@@ -17,20 +17,67 @@ export default function App() {
   }, []);
 
   function addTask(e) {
-    e.preventDefault();
-    fetch("/api/tasks", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, priority, due_date: dueDate }),
-    })
-      .then((res) => res.json())
-      .then((task) => {
-        setTasks([task, ...tasks]);
-        setTitle("");
-        setPriority("medium");
-        setDueDate("");
-      });
+  e.preventDefault();
+
+  const trimmedTitle = title.trim();
+
+  if (!trimmedTitle) {
+    alert("Please enter a task title.");
+    return;
   }
+
+  if (!["low", "medium", "high"].includes(priority)) {
+    alert("Please select a valid priority.");
+    return;
+  }
+
+  if (dueDate) {
+    const validDateFormat = /^\d{4}-\d{2}-\d{2}$/.test(dueDate);
+    const parsedDate = new Date(`${dueDate}T00:00:00.000Z`);
+    const isValidDate =
+      validDateFormat &&
+      !Number.isNaN(parsedDate.getTime()) &&
+      parsedDate.toISOString().slice(0, 10) === dueDate;
+
+    if (!isValidDate) {
+      alert("Please enter a valid due date.");
+      return;
+    }
+  }
+
+  fetch("/api/tasks", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: trimmedTitle,
+      priority,
+      due_date: dueDate,
+    }),
+  })
+    .then((res) => res.json())
+    .then((task) => {
+      setTasks((currentTasks) => [task, ...currentTasks]);
+      setTitle("");
+      setPriority("medium");
+      setDueDate("");
+    });
+}
+
+  // function addTask(e) {
+  //   e.preventDefault();
+  //   fetch("/api/tasks", {
+  //     method: "POST",
+  //     headers: { "Content-Type": "application/json" },
+  //     body: JSON.stringify({ title, priority, due_date: dueDate }),
+  //   })
+  //     .then((res) => res.json())
+  //     .then((task) => {
+  //       setTasks([task, ...tasks]);
+  //       setTitle("");
+  //       setPriority("medium");
+  //       setDueDate("");
+  //     });
+  // }
 
   function toggleDone(t) {
     fetch("/api/tasks/" + t.id, {
@@ -90,6 +137,7 @@ export default function App() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Task"
+          required
           className="task-input"
         />
         <select
