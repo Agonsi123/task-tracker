@@ -2,6 +2,35 @@
 
 * Changed the layout, colors, fonts and spacing to improve the user experience and make the app more visually appealing.
 
+* The Theme for this project is majorly #6d28d9 and #f5b301
+Main colours
+* Purple: #6D28D9 (title + main buttons)
+* Gold: #F5B301 (Add button)
+* Red: #DC2626 (Delete button)
+* red: Cancel button
+* green: Save button
+
+
+Supporting colours
+* Dark text: #1F1B2E (text on the gold button)
+* Light purple: #F3EEFF (table header background)
+* Border grey: #E5E7EB (table lines)
+* White: #FFFFFF (text on buttons)
+
+* Changed the color of the App name to align with the theme of the project.
+
+* Font: Inter
+
+* Spacing: 4/6/8/16/24px
+4px for checkbox to task text
+6px for button padding
+8px between buttons (view/edit/delete)
+16px for padding inside task cards and inputs 
+24px for between sections (inputs and filters list)
+
+
+* Redesigned the filter control button, such that when a tab is active, it takes the gold color, when not active it takes the purple color
+
 * Improved part of the form validation, particularly the input field to prevent submitting empty task titles.
 
 # AI tools and prompts used
