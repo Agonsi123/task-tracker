@@ -1,31 +1,104 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 .app {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;  
   width: 900px;
   margin: 20px;
   font-family: "Inter", sans-serif;
 }
 
 /* Styling for App Title */
-.app h1{
+.task-title{
     color: #6d28d9;
+}
+.task-title-gold {
+  color: #f5b301;
+}
+/* styling for input fields */
+form{
+    display: flex;
+    gap: 8px
 }
 .task-input {
   width: 300px;
-  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #6d28d9;
+}
+.select, button{
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #6d28d9;
+}
+/* styles for buttons */
+.addBtn {
+    background-color: #f5b301;
+    border: 1px solid #f5b301;
+    color: #fff;
+    cursor: pointer;
+}
+.filter-controls{
+    display: Flex;
+    align-items: center;
+    gap: 8px;
+}
+.allBtn, .doneBtn, .activeBtn, .editBtn{
+    background-color: #6d28d9;
+    border-color: #6d28d9;
+    color: #fff;
+    cursor: pointer;
+}
+.delBtn{
+    background-color: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+    cursor: pointer;
 }
 
+.saveBtn{
+    background-color: green;
+    border-color: green;
+    color: #fff;
+    cursor: pointer;
+}
+.cancelBtn{
+    background-color: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+    cursor: pointer;
+}
 .filter-button {
   font-weight: normal;
+  padding: 6px;
 }
 
 .filter-button.selected {
   font-weight: bold;
+  background: #f5b301;
+  border: 1px solid #f5b301;
 }
-
+/* Style for table */
 .task-table {
   width: 900px;
   border-collapse: collapse;
+  border: 1px solid #e5e7eb;
+}
+
+.task-table th, .task-table td{
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    text-align: left;
+    Vertical-align: middle;
+}
+.task-table th {
+    background-color: #f3eeff;
+    color: #1f1b2e;
+}
+.table-actions{
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .task-title.done {
@@ -42,4 +115,27 @@
 
 .priority-low {
   color: green;
+}
+.priority-select{
+    padding: 8px 32px 8px 12px;
+    border: 1px solid #6d28d9;
+    background-color: #fff;
+    accent-color: #6d28d9;
+}
+.priority-select:focus{
+    outline: 2px solid #f5b301;
+    outline-offset: 2px;
+}
+.priority-select option {
+  background-color: #fff;
+  color: #6d28d9;
+}
+.priority-select option:checked {
+  background-color: #6d28d9;
+  color: #fff;
+}
+
+/* style for checkbox */
+input[type="checkbox"] {
+    accent-color: #6d28d9;
 }

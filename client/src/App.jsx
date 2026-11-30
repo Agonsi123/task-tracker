@@ -80,7 +80,10 @@ export default function App() {
 
   return (
     <div className="app">
-      <h1>Task Tracker</h1>
+      <h1 className="task-title">
+        <span className="task-title-gold">Task</span>
+        <span className="task-title-purple">Tracker</span>
+      </h1>
 
       <form onSubmit={addTask}>
         <input
@@ -92,6 +95,7 @@ export default function App() {
         <select
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
+          className="select priority-select"
         >
           <option value="low">low</option>
           <option value="medium">medium</option>
@@ -101,32 +105,38 @@ export default function App() {
           type="date"
           value={dueDate}
           onChange={(e) => setDueDate(e.target.value)}
+          className="select"
         />
-        <button type="submit">Add</button>
+        <button 
+          type="submit"
+          className="addBtn"
+        >
+          Add
+        </button>
       </form>
 
-      <p>
-        Show:{" "}
+      <div className="filter-controls">
+        <span>Show:</span>
         <button
-          className={filter === "all" ? "filter-button selected" : "filter-button"}
+          className={`filter-button allBtn${filter === "all" ? " selected" : ""}`}
           onClick={() => setFilter("all")}
         >
           All
         </button>
         <button
-          className={filter === "active" ? "filter-button selected" : "filter-button"}
+          className={`filter-button activeBtn${filter === "active" ? " selected" : ""}`}
           onClick={() => setFilter("active")}
         >
           Active
         </button>
         <button
-          className={filter === "done" ? "filter-button selected" : "filter-button"}
+          className={`filter-button doneBtn${filter === "done" ? " selected" : ""}`}
           onClick={() => setFilter("done")}
         >
           Done
         </button>{" "}
-        {remaining} left
-      </p>
+        <span className="remaining-count">{remaining} left</span>
+      </div>
 
       <table className="task-table" border="1" cellPadding="4">
         <thead>
@@ -150,13 +160,14 @@ export default function App() {
               </td>
               <td className={t.done ? "task-title done" : "task-title"}>
                 {editingId === t.id ? (
-                  <span>
+                  <span className="table-actions">
                     <input
                       value={editTitle}
                       onChange={(e) => setEditTitle(e.target.value)}
+                      className="select"
                     />
-                    <button onClick={() => saveEdit(t)}>Save</button>
-                    <button onClick={() => setEditingId(null)}>Cancel</button>
+                    <button onClick={() => saveEdit(t)} className="saveBtn">Save</button>
+                    <button onClick={() => setEditingId(null)} className="cancelBtn">Cancel</button>
                   </span>
                 ) : (
                   t.title
@@ -165,15 +176,18 @@ export default function App() {
               <td className={`priority priority-${t.priority}`}>{t.priority}</td>
               <td>{t.due_date}</td>
               <td>
-                <button
-                  onClick={() => {
-                    setEditingId(t.id);
-                    setEditTitle(t.title);
-                  }}
-                >
-                  Edit
-                </button>
-                <button onClick={() => deleteTask(t.id)}>Delete</button>
+                <div className="table-actions">
+                  <button
+                    onClick={() => {
+                      setEditingId(t.id);
+                      setEditTitle(t.title);
+                    }}
+                    className="editBtn"
+                  >
+                    Edit
+                  </button>
+                  <button onClick={() => deleteTask(t.id)} className="delBtn">Delete</button>
+                </div>
               </td>
             </tr>
           ))}
