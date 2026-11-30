@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+.app {
+  width: 900px;
+  margin: 20px;
+  font-family: "Inter", sans-serif;
+}
+
+/* Styling for App Title */
+.app h1{
+    color: #6d28d9;
+}
+.task-input {
+  width: 300px;
+  padding: 8px;
+}
+
+.filter-button {
+  font-weight: normal;
+}
+
+.filter-button.selected {
+  font-weight: bold;
+}
+
+.task-table {
+  width: 900px;
+  border-collapse: collapse;
+}
+
+.task-title.done {
+  text-decoration: line-through;
+}
+
+.priority-high {
+  color: red;
+}
+
+.priority-medium {
+  color: orange;
+}
+
+.priority-low {
+  color: green;
+}
